@@ -1,0 +1,16 @@
+# Compiled binary (go build -o voice-ptt .) -- 12 MB, rebuilt from source
+/voice-ptt
+
+# Voice recordings used as benchmark fixtures
+testdata
+
+# Claude Code local settings
+.claude
+
+# Python bytecode from overlay.py
+__pycache__/
+*.pyc
+
+# Editor / OS noise
+*.swp
+.DS_Store

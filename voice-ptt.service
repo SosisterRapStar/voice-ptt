@@ -1,0 +1,30 @@
+[Unit]
+Description=Push-to-talk voice dictation (faster-whisper-go / CTranslate2)
+Documentation=file:///home/dvgvn/startup/voice-ptt/README.md
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/home/dvgvn/startup/voice-ptt/voice-ptt -key rightctrl -lang ru
+
+# CTranslate2 lives in /usr/local/lib, which is not on the default loader path
+# for a systemd --user unit.
+Environment=LD_LIBRARY_PATH=/usr/local/lib
+
+# This session is GNOME on Xorg, so the clipboard needs DISPLAY. A systemd
+# --user unit does not inherit it; ExecStartPre imports it from the session in
+# case the display number ever changes.
+Environment=DISPLAY=:1
+ExecStartPre=-/usr/bin/systemctl --user import-environment DISPLAY XAUTHORITY
+
+# The binary sets these itself and re-execs, but setting them here saves that
+# extra exec at startup.
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=OMP_NUM_THREADS=1
+
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
