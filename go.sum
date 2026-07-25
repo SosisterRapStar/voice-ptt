@@ -1,3 +1,5 @@
+github.com/timohahaa/faster-whisper-go v0.0.0-20260618094717-491f5a7de7b2 h1:sCERd6FOzh4VWQ28PAfZ37cJ+SsAbYo4nB6vVvlSLrs=
+github.com/timohahaa/faster-whisper-go v0.0.0-20260618094717-491f5a7de7b2/go.mod h1:nsTYzVr2I4yAIKkVrG4RyaaL/aXSsdNwljUYYlGra1Q=
 github.com/yalue/onnxruntime_go v1.30.1 h1:NaEng5lWbsHZ/8X1dtaw1mIj7eV1ozyjbFo//g0ktl4=
 github.com/yalue/onnxruntime_go v1.30.1/go.mod h1:b4X26A8pekNb1ACJ58wAXgNKeUCGEAQ9dmACut9Sm/4=
 gonum.org/v1/gonum v0.17.0 h1:VbpOemQlsSMrYmn7T2OUvQ4dqxQXU+ouZFQsZOx50z4=
