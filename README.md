@@ -33,14 +33,23 @@ go build -o voice-ptt .
 
 Then hold Right Ctrl, speak, release.
 
-Autostart at login:
+Autostart at login. The unit uses `%h/.local/bin`, so install both files there
+first -- the indicator is looked up next to the binary:
 
 ```sh
+install -Dm755 voice-ptt  ~/.local/bin/voice-ptt
+install -Dm755 overlay.py ~/.local/bin/overlay.py
+
 cp voice-ptt.service ~/.config/systemd/user/
 systemctl --user daemon-reload
 systemctl --user enable --now voice-ptt.service
 journalctl --user -u voice-ptt -f
 ```
+
+The unit sets no `DISPLAY`: the desktop session imports it into the systemd
+user manager at login and units inherit it. Hardcoding one would override the
+real value. If the daemon exits complaining about the clipboard, check
+`systemctl --user show-environment | grep -E 'DISPLAY|XAUTH'`.
 
 ## Measured performance
 

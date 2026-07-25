@@ -1,22 +1,25 @@
 [Unit]
 Description=Push-to-talk voice dictation (faster-whisper-go / CTranslate2)
-Documentation=file:///home/dvgvn/startup/voice-ptt/README.md
 PartOf=graphical-session.target
 After=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=/home/dvgvn/startup/voice-ptt/voice-ptt -key rightctrl -lang ru
+# %h expands to the user's home directory, so this unit is not tied to any
+# particular username. Put voice-ptt and overlay.py in ~/.local/bin (the
+# indicator is looked up next to the binary).
+ExecStart=%h/.local/bin/voice-ptt -key rightctrl -lang ru
 
 # CTranslate2 lives in /usr/local/lib, which is not on the default loader path
 # for a systemd --user unit.
 Environment=LD_LIBRARY_PATH=/usr/local/lib
 
-# This session is GNOME on Xorg, so the clipboard needs DISPLAY. A systemd
-# --user unit does not inherit it; ExecStartPre imports it from the session in
-# case the display number ever changes.
-Environment=DISPLAY=:1
-ExecStartPre=-/usr/bin/systemctl --user import-environment DISPLAY XAUTHORITY
+# DISPLAY / WAYLAND_DISPLAY / XAUTHORITY are deliberately NOT set here. The
+# desktop session imports them into the systemd --user manager at login and
+# units inherit them, so hardcoding a display number here would override the
+# correct one and break the clipboard. Check with:
+#     systemctl --user show-environment | grep -E 'DISPLAY|XAUTH'
+# and only add an Environment= line if they are genuinely missing.
 
 # The binary sets these itself and re-execs, but setting them here saves that
 # extra exec at startup.
