@@ -17,11 +17,23 @@ hold Right Ctrl ──▶ arecord (16 kHz mono S16LE)
 ## Build
 
 ```sh
-export PATH=$PATH:/usr/local/go/bin
-export PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:$PKG_CONFIG_PATH
-export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
-go build -o voice-ptt .
+make build        # sets PKG_CONFIG_PATH / LD_LIBRARY_PATH for you
+make check        # verify every dependency is present
 ```
+
+`make` on its own lists the targets. On a machine that has none of this yet:
+
+```sh
+make deps          # apt: alsa-utils, ydotool, xclip, python3-gi, ...
+make ctranslate2   # build CTranslate2 4.8.0 from source, CPU-only (~25 min)
+make permissions   # input group + /dev/uinput udev rule, then log out
+make install       # binary + overlay.py into ~/.local/bin
+make service       # optional: autostart via systemd --user
+```
+
+Go 1.25+ is required and Ubuntu 22.04's apt version is too old, so install it
+manually into `/usr/local/go` — the Makefile picks it up from there
+automatically, otherwise it falls back to `go` on `PATH`.
 
 ## Run
 

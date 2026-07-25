@@ -11,6 +11,9 @@ testdata
 __pycache__/
 *.pyc
 
+# CTranslate2 source tree cloned by `make ctranslate2`
+/.build/
+
 # Editor / OS noise
 *.swp
 .DS_Store
